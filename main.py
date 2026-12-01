@@ -31,6 +31,13 @@ def write_entry(path: str) -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
     os.chmod(path, 0o644)
+    # Integrity check: read the file back and confirm it is exactly
+    # ENTRY -- a single line with no extra whitespace.
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    assert written == ENTRY, "read-back mismatch: entry.txt != ENTRY"
+    assert "\n" not in written, "entry.txt must be a single line"
+    assert written.strip() == written, "entry.txt must have no extra whitespace"
 
 
 def main() -> None:
